@@ -1,0 +1,57 @@
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Backend
+backend/.venv/
+backend/__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Uploaded portfolio media
+backend/media/
+
+# Local database and backups (never publish user data)
+backend/data/
+
+# Local development backup files
+*.bak
+*.backup_*
+*.before_*
+*.before-*
+*.cleanup_*
+*.step*.bak
+*.preview_link*.bak
+*.footer*.bak
+*.resume_*.bak
+*.currency*.bak
+*.admin_login*.bak
+
+# Generated caches and build metadata
+**/.pytest_cache/
+*.tsbuildinfo
+
+# All local backup and temporary copies
+**/*.bak
+**/*.backup*
+**/*.before_*
+**/*.before-*
+**/*.cleanup_*
+**/*.step*.bak
