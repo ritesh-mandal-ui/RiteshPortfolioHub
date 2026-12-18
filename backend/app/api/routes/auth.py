@@ -36,7 +36,7 @@ def admin_login(
         max_age=settings.jwt_access_token_expire_minutes * 60,
         httponly=True,
         secure=settings.app_env.lower() == "production",
-        samesite="lax",
+        samesite="none",
         path="/api/v1",
     )
 
@@ -63,7 +63,8 @@ def admin_logout(
         path="/api/v1",
         httponly=True,
         secure=settings.app_env.lower() == "production",
-        samesite="lax",
+        samesite="none",
     )
 
     return {"message": "Logged out successfully."}
+
