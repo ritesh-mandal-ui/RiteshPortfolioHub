@@ -75,9 +75,31 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <a href="#home" className="brand">
-            <span className="brand-mark">R</span>
-            <span>ritesh<span className="brand-dot">.</span></span>
+          <a href="#home" className="brand" aria-label="RiteshHub home">
+            <svg
+              className="brand-symbol"
+              viewBox="0 0 40 40"
+              width="32"
+              height="32"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient id="riteshhub-footer-gradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#38BDF8" />
+                  <stop offset="100%" stopColor="#7667FF" />
+                </linearGradient>
+              </defs>
+              <rect x="1" y="1" width="38" height="38" rx="11" fill="currentColor" opacity=".08" />
+              <rect x="1" y="1" width="38" height="38" rx="11" fill="none" stroke="url(#riteshhub-footer-gradient)" strokeOpacity=".55" />
+              <path
+                d="M11 29V11h10.2c5.2 0 8.1 2.7 8.1 7.1 0 3.3-1.8 5.5-5 6.4L30 29h-7l-4.8-6.1H17V29h-6Zm6-11h4.1c1.6 0 2.3-.6 2.3-1.8s-.7-1.8-2.3-1.8H17V18Z"
+                fill="url(#riteshhub-footer-gradient)"
+              />
+            </svg>
+            <span className="brand-wordmark">
+              Ritesh<span className="brand-wordmark-accent">Hub</span>
+            </span>
           </a>
           <p>Designed with curiosity. Built with purpose.</p>
           <span>© 2026 Ritesh Kumar Mandal</span>
