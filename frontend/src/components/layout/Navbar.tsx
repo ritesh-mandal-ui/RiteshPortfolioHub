@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Menu,
   X,
@@ -9,8 +9,6 @@ import {
   Moon,
 } from "lucide-react";
 import { useSettings } from "@/context/SettingsProvider";
-import Image from "next/image";
-import { API_BASE_URL } from "@/lib/api";
 
 const links = [
   { label: "Home", href: "#home" },
@@ -24,46 +22,7 @@ const links = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [logoUrl, setLogoUrl] = useState<string | null>(null);
   const { theme, toggleTheme } = useSettings();
-
-  useEffect(() => {
-    let active = true;
-
-    async function loadLogo() {
-      try {
-        const response = await fetch(
-          `${API_BASE_URL}/api/v1/media/public`,
-          { cache: "no-store" }
-        );
-
-        if (!response.ok) return;
-
-        const assets: {
-          key: string;
-          url: string;
-          updated_at: string | null;
-        }[] = await response.json();
-
-        const logo = assets.find((asset) => asset.key === "site-logo");
-
-        if (active && logo) {
-          const version = encodeURIComponent(
-            logo.updated_at ?? String(Date.now())
-          );
-          setLogoUrl(`${API_BASE_URL}${logo.url}?v=${version}`);
-        }
-      } catch {
-        if (active) setLogoUrl(null);
-      }
-    }
-
-    void loadLogo();
-
-    return () => {
-      active = false;
-    };
-  }, []);
 
   return (
     <header className="site-header">
@@ -74,19 +33,57 @@ export default function Navbar() {
           aria-label="Ritesh home"
           onClick={() => setMenuOpen(false)}
         >
-          {logoUrl ? (
-            <Image
-              src={logoUrl}
-              alt="RiteshHub Logo"
-              width={35}
-              height={35}
-              unoptimized
-              className="brand-logo-image"
+          <svg
+            className="brand-symbol"
+            viewBox="0 0 40 40"
+            width="32"
+            height="32"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient
+                id="riteshhub-brand-gradient"
+                x1="0"
+                y1="0"
+                x2="1"
+                y2="1"
+              >
+                <stop offset="0%" stopColor="#38BDF8" />
+                <stop offset="100%" stopColor="#7667FF" />
+              </linearGradient>
+            </defs>
+
+            <rect
+              x="1"
+              y="1"
+              width="38"
+              height="38"
+              rx="11"
+              fill="currentColor"
+              opacity=".08"
             />
-          ) : (
-            <span className="brand-mark">R</span>
-          )}
-          <span>ritesh<span className="brand-dot">.</span></span>
+
+            <rect
+              x="1"
+              y="1"
+              width="38"
+              height="38"
+              rx="11"
+              fill="none"
+              stroke="url(#riteshhub-brand-gradient)"
+              strokeOpacity=".55"
+            />
+
+            <path
+              d="M11 29V11h10.2c5.2 0 8.1 2.7 8.1 7.1 0 3.3-1.8 5.5-5 6.4L30 29h-7l-4.8-6.1H17V29h-6Zm6-11h4.1c1.6 0 2.3-.6 2.3-1.8s-.7-1.8-2.3-1.8H17V18Z"
+              fill="url(#riteshhub-brand-gradient)"
+            />
+          </svg>
+
+          <span className="brand-wordmark">
+            Ritesh<span className="brand-wordmark-accent">Hub</span>
+          </span>
         </a>
 
         <div className={`nav-links ${menuOpen ? "nav-links-open" : ""}`}>
@@ -99,17 +96,17 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+
           <a
             href="#contact"
             className="nav-mobile-cta"
             onClick={() => setMenuOpen(false)}
           >
-            Let&apos;s talk <ArrowUpRight size={15} />
+            Let's talk <ArrowUpRight size={15} />
           </a>
         </div>
 
         <div className="nav-preference-controls">
-
           <button
             type="button"
             className="nav-preference-button nav-theme-button"
@@ -122,7 +119,7 @@ export default function Navbar() {
         </div>
 
         <a href="#contact" className="nav-cta">
-          Let&apos;s talk <ArrowUpRight size={15} />
+          Let's talk <ArrowUpRight size={15} />
         </a>
 
         <button
@@ -138,5 +135,3 @@ export default function Navbar() {
     </header>
   );
 }
-
-

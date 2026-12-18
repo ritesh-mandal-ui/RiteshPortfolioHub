@@ -69,24 +69,30 @@ a {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 21px;
+  gap: 9px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-symbol {
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+}
+
+.brand-wordmark {
+  font-size: 18px;
   font-weight: 750;
-  letter-spacing: -1px;
+  letter-spacing: -0.7px;
+  line-height: 1;
+  color: var(--foreground);
 }
 
-.brand-mark {
-  width: 35px;
-  height: 35px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #6385ff, #9b67ff);
-  color: white;
-  font-size: 19px;
+.brand-wordmark-accent {
+  color: #7294ff;
 }
 
-.brand-dot,
 .accent-period {
   color: #8e83ff;
 }
