@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 :root {
   --background: #080b14;
@@ -497,11 +497,37 @@ a {
 }
 
 .footer-inner {
-  min-height: 85px;
-  display: flex;
+  min-height: 100px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand copyright"
+    "tagline admin";
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  column-gap: 24px;
+  row-gap: 9px;
+  padding-block: 17px;
+}
+
+.footer-inner > .brand {
+  grid-area: brand;
+  justify-self: start;
+}
+
+.footer-inner > p {
+  grid-area: tagline;
+  justify-self: start;
+  margin: 0;
+}
+
+.footer-inner > span {
+  grid-area: copyright;
+  justify-self: end;
+}
+
+.footer-inner > .footer-admin-link {
+  grid-area: admin;
+  justify-self: end;
 }
 
 
@@ -665,15 +691,21 @@ a {
   }
 
   .footer-inner {
-    padding-top: 23px;
-    padding-bottom: 23px;
-    flex-wrap: wrap;
+    min-height: unset;
+    padding-top: 21px;
+    padding-bottom: 21px;
+    column-gap: 14px;
+    row-gap: 12px;
   }
 
-  .footer-inner p {
-    order: 3;
-    width: 100%;
-    margin: 0;
+  .footer-inner p,
+  .footer-inner > span,
+  .footer-inner > .footer-admin-link {
+    font-size: 10px;
+  }
+
+  .footer-inner > span {
+    text-align: right;
   }
 }
 
@@ -6218,45 +6250,6 @@ a {
 
 
 
-/* CERTIFICATE FILE PREVIEWS */
-.certificate-file-preview {
-  width: 100%;
-  margin-top: 18px;
-  overflow: hidden;
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.certificate-preview-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 360px;
-  object-fit: contain;
-}
-
-.certificate-pdf-preview {
-  height: 360px;
-}
-
-.certificate-preview-pdf {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #fff;
-}
-
-@media (max-width: 640px) {
-  .certificate-pdf-preview {
-    height: 280px;
-  }
-
-  .certificate-preview-image {
-    max-height: 280px;
-  }
-}
 
 
 /* ADMIN RESUME MANAGEMENT */

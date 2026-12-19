@@ -1,7 +1,6 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import {
   Award,
   BriefcaseBusiness,
@@ -261,15 +260,7 @@ export default function Certificates() {
               const fileUrl = certificate.certificate_file_url
                 ? `${API_BASE_URL}${certificate.certificate_file_url}`
                 : null;
-
-              const isImage =
-                certificate.certificate_file_type?.startsWith("image/") ??
-                false;
-
-              const isPdf =
-                certificate.certificate_file_type === "application/pdf";
-
-              return (
+return (
                 <article className="certificate-card" key={certificate.id}>
                   <div className="certificate-card-top">
                     <span className="certificate-icon">
@@ -295,29 +286,6 @@ export default function Certificates() {
                       </p>
                     )}
                   </div>
-
-                  {fileUrl && isImage && (
-                    <div className="certificate-file-preview">
-                      <Image
-                        src={fileUrl}
-                        alt={`${certificate.title} certificate`}
-                        width={900}
-                        height={600}
-                        unoptimized
-                        className="certificate-preview-image"
-                      />
-                    </div>
-                  )}
-
-                  {fileUrl && isPdf && (
-                    <div className="certificate-file-preview certificate-pdf-preview">
-                      <iframe
-                        src={fileUrl}
-                        title={`${certificate.title} PDF preview`}
-                        className="certificate-preview-pdf"
-                      />
-                    </div>
-                  )}
 
                   <div className="certificate-card-meta">
                     <span>
